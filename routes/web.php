@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\QuizController;
 use App\Http\Controllers\AttemptController;
+use Inertia\Inertia;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -20,6 +21,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/attempts/{attempt}/finish', [AttemptController::class, 'finish'])->name('attempts.finish');
     Route::get('/attempts/{attempt}/result', [AttemptController::class, 'result'])->name('attempts.result');
     Route::get('/my-results', [AttemptController::class, 'index'])->name('attempts.index');
+    Route::get('/react-test', function () {return Inertia::render('hello', ['name' => auth()->user()->name]);});
 });
 
 
