@@ -21,7 +21,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/attempts/{attempt}/finish', [AttemptController::class, 'finish'])->name('attempts.finish');
     Route::get('/attempts/{attempt}/result', [AttemptController::class, 'result'])->name('attempts.result');
     Route::get('/my-results', [AttemptController::class, 'index'])->name('attempts.index');
-    Route::get('/react-test', function () {return Inertia::render('hello', ['name' => auth()->user()->name]);});
+   /* Route::get('/react-test', function () {return Inertia::render('hello', ['name' => auth()->user()->name]);});*/
+    Route::get('/attempts/{attempt}/stats', [AttemptController::class, 'stats'])->name('attempts.stats');
 });
 
 

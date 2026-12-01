@@ -36,6 +36,7 @@
             </form>
             <a href="{{ route('quizzes.index') }}" class="px-4 py-2 text-gray-600 hover:underline">Wszystkie quizy</a>
             <a href="{{ route('attempts.index') }}" class="px-4 py-2 text-gray-600 hover:underline">Moje wyniki</a>
+            <a href="{{ route('attempts.stats', $attempt) }}"class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Zobacz statystyki</a>
         </div>
     </div>
 

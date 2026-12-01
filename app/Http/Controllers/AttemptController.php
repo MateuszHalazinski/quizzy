@@ -7,6 +7,7 @@ use App\Models\Quiz;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\Enums\QuestionType;
+use Inertia\Inertia;
 
 class AttemptController extends Controller
 {
@@ -208,4 +209,47 @@ class AttemptController extends Controller
 
         return view('attempts.result', compact('attempt', 'percent', 'minutes', 'seconds'));
     }
+
+    public function stats(Request $request, Attempt $attempt)
+    {
+        abort_unless($request->user()->is($attempt->user) || $request->user()->is_admin, 403);
+
+        if (! $attempt->finished_at) {
+            return redirect()->route('attempts.show', $attempt);
+        }
+
+        $attempt->load(['quiz', 'answers.answer']);
+ 
+        $correct = 0;
+        $wrong = 0;
+        $empty = 0;
+
+        foreach ($attempt->answers as $row) {
+            if ($row->answer_id === null && $row->text_answer === null) {
+                $empty++;
+            } elseif ($row->isCorrect()) {
+                $correct++;
+            } else {
+                $wrong++;
+            }
+        }
+
+        $allAttempts = $attempt->quiz->attempts()->finished()->get();
+        $average = (int) round($allAttempts->avg(fn ($oneAttempt) => $oneAttempt->percent())); 
+        $best = $allAttempts->max(fn ($oneAttempt) => $oneAttempt->percent());
+
+        return Inertia::render('attempts/stats', [
+            'attemptId' => $attempt->id,
+            'quizTitle' => $attempt->quiz->title,
+            'percent' => $attempt->percent(),
+            'score' => $attempt->score,
+            'total' => $attempt->total,
+            'correct' => $correct,
+            'wrong' => $wrong,
+            'empty' => $empty,
+            'average' => $average,
+            'best' => $best,
+        ]);
+    }
+
 }
