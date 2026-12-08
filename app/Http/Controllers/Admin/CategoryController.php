@@ -25,7 +25,7 @@ class CategoryController extends Controller
 
     public function store(Request $request)
     {
-    $data = $request->validate(['name' => ['required', 'string', 'max:100', 'unique:categories,name'],
+        $data = $request->validate(['name' => ['required', 'string', 'max:100', 'unique:categories,name'],
     ]);
 
     Category::create($data);

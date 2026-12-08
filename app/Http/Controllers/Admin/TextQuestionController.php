@@ -15,7 +15,7 @@ class TextQuestionController extends Controller
     {
         $question = new Question; //tworzymy pusty obiekt ze względu na widok formularza
 
-        return view('admin.text-questions.create', compact('quiz', 'question')); //przekazujemy widokowi dane o quiz i question. quizz jest potrzbne do adresu
+        return view('admin.text-questions.create', compact('quiz', 'question')); 
     }
 
     public function store(Request $request, Quiz $quiz)
@@ -27,7 +27,7 @@ class TextQuestionController extends Controller
         ]); 
 
         $content = $request->input('content');
-        $answers = $request->input('answers', []); //zabezpieczenie pozwala zostawić null
+        $answers = $request->input('answers'); 
 
         $filledCount = 0;
 
@@ -82,7 +82,7 @@ class TextQuestionController extends Controller
         ]); 
 
         $content = $request->input('content'); 
-        $answers = $request->input('answers', []); // jeśli pole answers w ogóle nie przyszło, daj pustą tablicę
+        $answers = $request->input('answers');
 
         $filledCount = 0;
 
@@ -100,21 +100,21 @@ class TextQuestionController extends Controller
 
         DB::transaction(function () use ($question, $content, $answers) { 
             $question->update([
-                'content' => $content,
+                'content' => $content, //robimy update treści pytania ale o ile wszystko przejdzie i póki co idziemy dalej
             ]);
 
-            $existing = $question->answers()->orderBy('id')->get(); 
+            $existing = $question->answers()->orderBy('id')->get(); //wyciągamy z bazy danych wszystkie odpowiedzi nalezace do tego pytania i sortujemy po id
 
             for ($i = 0; $i < 4; $i++) {
-                $answerContent = $answers[$i] ?? null; 
-                $answer = $existing->get($i); //dla każdej pozycji bierzemy co zostało wpisane i co było w bazie względem pozycji $i
+                $answerContent = $answers[$i] ?? null;  //przypisujemy co zostało wpisane w formularzu z odpowiedzi o tej zamej pozycji co teraz i w for albo null 
+                $answer = $existing->get($i);  // przypisujemy istniejącą odpowiedź o takiej samej pozycji co teraz 1
 
                 if ($answer && $answerContent !== null) {
-                    $answer->update(['content' => $answerContent, 'is_correct' => true]);
+                    $answer->update(['content' => $answerContent, 'is_correct' => true]); 
                 } elseif ($answer && $answerContent === null) {
-                    $answer->delete();
+                    $answer->delete(); 
                 } elseif (! $answer && $answerContent !== null) {
-                    $question->answers()->create(['content' => $answerContent, 'is_correct' => true]);
+                    $question->answers()->create(['content' => $answerContent, 'is_correct' => true]); 
                 }
             }
         });

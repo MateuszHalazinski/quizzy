@@ -11,6 +11,7 @@
         <div class="max-w-5xl mx-auto px-4 py-3 flex items-center gap-6">
             <a href="{{ route('quizzes.index') }}" class="font-bold">Quizy</a>
             <a href="{{ route('attempts.index') }}" class="hover:underline">Moje wyniki</a>
+            <a href="{{ route('kolo-fortuny') }}" class="hover:underline">Koło fortuny</a>
 
             <div class="ml-auto flex items-center gap-4">
                 @if (auth()->user()->is_admin)
